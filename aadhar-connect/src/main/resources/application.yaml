@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: aadhar-connect
+
+server:
+  port: 8081
