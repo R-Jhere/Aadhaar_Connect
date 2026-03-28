@@ -3,7 +3,7 @@ import DashboardLayout from '../components/DashboardLayout';
 export default function Developer() {
   return (
     <DashboardLayout>
-      <div className="pt-24 pb-12 px-12 max-w-7xl mx-auto">
+      <div className="p-10 max-w-7xl mx-auto">
         <div className="mb-8 flex items-center gap-4">
           <h2 className="text-3xl font-black text-white">Developer Portal</h2>
           <div className="h-6 w-[1px] bg-outline-variant opacity-30"></div>

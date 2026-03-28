@@ -4,7 +4,7 @@ import DashboardLayout from '../components/DashboardLayout';
 export default function Dashboard() {
   return (
     <DashboardLayout>
-      <div className="max-w-7xl mx-auto p-10 pt-24">
+      <div className="max-w-7xl mx-auto p-10">
         {/* Security Alert Banner */}
         <section className="mb-8">
           <div className="relative overflow-hidden rounded-xl bg-error-container/10 border border-error/10 p-5 flex flex-col md:flex-row items-start md:items-center gap-4">

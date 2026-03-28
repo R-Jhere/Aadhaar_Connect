@@ -3,7 +3,7 @@ import DashboardLayout from '../components/DashboardLayout';
 export default function Audit() {
   return (
     <DashboardLayout>
-      <section className="pt-24 px-12 pb-12">
+      <section className="p-10 max-w-7xl mx-auto">
       {/* Hero Header */}
       <div className="mb-12 max-w-4xl">
         <h2 className="text-4xl font-black tracking-tight text-on-surface mb-3 flex items-center gap-4">

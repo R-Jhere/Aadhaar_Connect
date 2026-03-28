@@ -4,7 +4,7 @@ import DashboardLayout from '../components/DashboardLayout';
 export default function AppDetail() {
   return (
     <DashboardLayout>
-      <div className="pt-24 px-12 max-w-6xl mx-auto">
+      <div className="p-10 max-w-6xl mx-auto">
         {/* Back Navigation */}
         <div className="mb-6 flex">
           <Link to="/security" className="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors group">

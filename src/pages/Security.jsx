@@ -4,7 +4,7 @@ import DashboardLayout from '../components/DashboardLayout';
 export default function Security() {
   return (
     <DashboardLayout>
-      <div className="max-w-7xl mx-auto p-10 pt-24">
+      <div className="max-w-7xl mx-auto p-10">
       {/* Header Section */}
       <div className="mb-12">
         <h2 className="text-4xl font-extrabold tracking-tight text-white mb-2">Connected Ecosystem</h2>

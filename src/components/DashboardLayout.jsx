@@ -5,7 +5,7 @@ export default function DashboardLayout({ children }) {
     <div className="min-h-screen bg-background font-body text-on-surface selection:bg-primary/30 flex w-full">
       <Sidebar />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 ml-64">
         {/* Top Header */}
         <header className="fixed top-0 right-0 left-64 h-20 flex justify-between items-center px-10 z-30 bg-background/80 backdrop-blur-xl border-b border-outline-variant/5">
           <div className="flex items-center gap-4">
