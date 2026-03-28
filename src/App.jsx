@@ -1,31 +1,32 @@
-import { useState } from 'react'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Landing from './pages/Landing';
+import Vid from './pages/Vid';
+import Otp from './pages/Otp';
+import Consent from './pages/Consent';
+import Success from './pages/Success';
+import Dashboard from './pages/Dashboard';
+import AppDetail from './pages/AppDetail';
+import Security from './pages/Security';
+import Audit from './pages/Audit';
+import Developer from './pages/Developer';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>AadhaarConnect UI</h1>
-        <p className="subtitle">React + Vite Starter</p>
-      </header>
-
-      <main className="app-main">
-        <div className="card">
-          <button onClick={() => setCount((c) => c + 1)}>
-            Count: {count}
-          </button>
-          <p>Edit <code>src/App.jsx</code> and save to test HMR</p>
-        </div>
-
-        <div className="links">
-          <a href="https://react.dev" target="_blank" rel="noreferrer">React Docs</a>
-          <a href="https://vitejs.dev" target="_blank" rel="noreferrer">Vite Docs</a>
-        </div>
-      </main>
-    </div>
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/vid" element={<Vid />} />
+        <Route path="/otp" element={<Otp />} />
+        <Route path="/consent" element={<Consent />} />
+        <Route path="/success" element={<Success />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/app-detail" element={<AppDetail />} />
+        <Route path="/security" element={<Security />} />
+        <Route path="/audit" element={<Audit />} />
+        <Route path="/developer" element={<Developer />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;
