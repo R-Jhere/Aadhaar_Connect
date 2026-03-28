@@ -1,9 +1,31 @@
+import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import DashboardLayout from '../components/DashboardLayout';
+import Skeleton from '../components/Skeleton';
 
 export default function Developer() {
+  const [showSecret, setShowSecret] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const copyToClipboard = (text, type) => {
+    navigator.clipboard.writeText(text);
+    toast.success(`${type} copied to clipboard`, {
+      icon: '📋',
+      style: {
+        background: '#1a1a1a',
+        color: '#fff',
+        border: '1px solid rgba(255,255,255,0.1)'
+      }
+    });
+  };
   return (
     <DashboardLayout>
-      <div className="p-10 max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto p-10 py-8">
         <div className="mb-8 flex items-center gap-4">
           <h2 className="text-3xl font-black text-white">Developer Portal</h2>
           <div className="h-6 w-[1px] bg-outline-variant opacity-30"></div>
@@ -20,11 +42,20 @@ export default function Developer() {
               </div>
             </div>
             <div>
-              <div className="text-4xl font-black text-white tracking-tighter">4,291</div>
-              <div className="text-xs text-primary mt-2 flex items-center gap-1 font-medium">
-                <span className="material-symbols-outlined text-sm">trending_up</span>
-                +12.4% from last period
-              </div>
+              {isLoading ? (
+                <>
+                  <Skeleton className="h-10 w-24 mb-2 mt-4" />
+                  <Skeleton className="h-4 w-32" />
+                </>
+              ) : (
+                <>
+                  <div className="text-4xl font-black text-white tracking-tighter">4,291</div>
+                  <div className="text-xs text-primary mt-2 flex items-center gap-1 font-medium">
+                    <span className="material-symbols-outlined text-sm">trending_up</span>
+                    +12.4% from last period
+                  </div>
+                </>
+              )}
             </div>
           </div>
           
@@ -113,74 +144,121 @@ export default function Developer() {
               <button className="text-xs text-primary font-bold hover:underline">View All</button>
             </div>
             
-            {/* MedSecure App Card */}
-            <div className="bg-surface-container-low rounded-xl overflow-hidden group">
-              <div className="p-6">
+            {isLoading ? (
+              <div className="bg-surface-container-low rounded-xl overflow-hidden p-6">
                 <div className="flex justify-between items-start mb-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center border border-outline-variant/10">
-                      <span className="material-symbols-outlined text-primary text-3xl">medical_services</span>
-                    </div>
+                    <Skeleton className="w-12 h-12 rounded-xl shrink-0" />
                     <div>
-                      <h4 className="text-xl font-black text-white leading-tight">MedSecure App</h4>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="w-2 h-2 rounded-full bg-primary"></span>
-                        <span className="text-[10px] uppercase tracking-widest font-bold text-on-secondary-container bg-secondary-container/30 px-2 py-0.5 rounded-full">Active Production</span>
-                      </div>
+                      <Skeleton className="h-6 w-40 mb-2" />
+                      <Skeleton className="h-4 w-28 rounded-full" />
                     </div>
                   </div>
-                  <button className="text-on-surface-variant hover:text-white transition-colors">
-                    <span className="material-symbols-outlined">more_vert</span>
-                  </button>
+                  <Skeleton className="w-6 h-6 rounded shrink-0" />
                 </div>
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                   <div className="bg-surface-container-lowest p-4 rounded-lg">
-                    <label className="text-[9px] uppercase tracking-widest font-black text-on-surface-variant mb-2 block">Client ID</label>
-                    <div className="flex items-center justify-between">
-                      <code className="text-sm text-primary font-mono tracking-tight">ms_live_49k2...9a21</code>
-                      <button className="text-on-surface-variant hover:text-primary transition-colors">
-                        <span className="material-symbols-outlined text-sm">content_copy</span>
-                      </button>
-                    </div>
+                    <Skeleton className="h-3 w-16 mb-4" />
+                    <Skeleton className="h-4 w-full" />
                   </div>
-                  
                   <div className="bg-surface-container-lowest p-4 rounded-lg">
-                    <label className="text-[9px] uppercase tracking-widest font-black text-on-surface-variant mb-2 block">Client Secret</label>
-                    <div className="flex items-center justify-between">
-                      <code className="text-sm text-on-surface-variant font-mono tracking-tight">••••••••••••••••</code>
-                      <button className="text-on-surface-variant hover:text-primary transition-colors">
-                        <span className="material-symbols-outlined text-sm">visibility</span>
-                      </button>
-                    </div>
+                    <Skeleton className="h-3 w-20 mb-4" />
+                    <Skeleton className="h-4 w-full" />
                   </div>
                 </div>
-
                 <div className="border-t border-outline-variant/10 pt-6">
-                  <div className="bg-surface-container-high/50 px-6 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-xl">
-                    <div>
-                      <label className="text-[10px] uppercase tracking-widest font-black text-on-surface-variant mb-2 block">OAuth 2.0 Endpoints</label>
-                      <div className="flex items-center gap-4 text-xs">
-                        <span className="text-on-surface font-mono">/authorize</span>
-                        <span className="text-on-surface font-mono">/token</span>
-                        <span className="text-on-surface font-mono">/userinfo</span>
+                  <Skeleton className="h-14 w-full rounded-xl" />
+                </div>
+              </div>
+            ) : (
+              <div className="bg-surface-container-low rounded-xl overflow-hidden group">
+                <div className="p-6">
+                  <div className="flex justify-between items-start mb-6">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center border border-outline-variant/10">
+                        <span className="material-symbols-outlined text-primary text-3xl">medical_services</span>
+                      </div>
+                      <div>
+                        <h4 className="text-xl font-black text-white leading-tight">MedSecure App</h4>
+                        <div className="flex items-center gap-2 mt-1">
+                          <span className="w-2 h-2 rounded-full bg-primary"></span>
+                          <span className="text-[10px] uppercase tracking-widest font-bold text-on-secondary-container bg-secondary-container/30 px-2 py-0.5 rounded-full">Active Production</span>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <div className="flex -space-x-2">
-                        <div className="w-6 h-6 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center">
-                          <span className="material-symbols-outlined text-[10px]" style={{ fontVariationSettings: "'FILL' 1" }}>key</span>
-                        </div>
-                        <div className="w-6 h-6 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center">
-                          <span className="material-symbols-outlined text-[10px]">fingerprint</span>
+                    <button className="text-on-surface-variant hover:text-white transition-colors">
+                      <span className="material-symbols-outlined">more_vert</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div className="bg-surface-container-lowest p-4 rounded-lg">
+                      <label className="text-[9px] uppercase tracking-widest font-black text-on-surface-variant mb-2 block">Client ID</label>
+                      <div className="flex items-center justify-between">
+                        <code className="text-sm text-primary font-mono tracking-tight">ms_live_49k2_9a21</code>
+                        <button 
+                          onClick={() => copyToClipboard('ms_live_49k2_9a21', 'Client ID')}
+                          className="text-on-surface-variant hover:text-primary transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-sm">content_copy</span>
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-surface-container-lowest p-4 rounded-lg">
+                      <label className="text-[9px] uppercase tracking-widest font-black text-on-surface-variant mb-2 block">Client Secret</label>
+                      <div className="flex items-center justify-between">
+                        <code className="text-sm text-on-surface-variant font-mono tracking-tight">
+                          {showSecret ? 'sec_live_a1b2c3d4e5f6g7h8' : '••••••••••••••••••••••••'}
+                        </code>
+                        <div className="flex items-center gap-2">
+                          <button 
+                            onClick={() => setShowSecret(!showSecret)}
+                            className="text-on-surface-variant hover:text-primary transition-colors"
+                            title={showSecret ? "Hide Secret" : "Show Secret"}
+                          >
+                            <span className="material-symbols-outlined text-sm">
+                              {showSecret ? 'visibility_off' : 'visibility'}
+                            </span>
+                          </button>
+                          <button 
+                            onClick={() => copyToClipboard('sec_live_a1b2c3d4e5f6g7h8', 'Client Secret')}
+                            className="text-on-surface-variant hover:text-primary transition-colors"
+                            title="Copy Secret"
+                          >
+                            <span className="material-symbols-outlined text-sm">content_copy</span>
+                          </button>
                         </div>
                       </div>
-                      <span className="text-[10px] text-on-surface-variant font-medium">openid, profile, aadhaar_number</span>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-outline-variant/10 pt-6">
+                    <div className="bg-surface-container-high/50 px-6 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-xl">
+                      <div>
+                        <label className="text-[10px] uppercase tracking-widest font-black text-on-surface-variant mb-2 block">OAuth 2.0 Endpoints</label>
+                        <div className="flex items-center gap-4 text-xs">
+                          <span className="text-on-surface font-mono">/authorize</span>
+                          <span className="text-on-surface font-mono">/token</span>
+                          <span className="text-on-surface font-mono">/userinfo</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="flex -space-x-2">
+                          <div className="w-6 h-6 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center">
+                            <span className="material-symbols-outlined text-[10px]" style={{ fontVariationSettings: "'FILL' 1" }}>key</span>
+                          </div>
+                          <div className="w-6 h-6 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center">
+                            <span className="material-symbols-outlined text-[10px]">fingerprint</span>
+                          </div>
+                        </div>
+                        <span className="text-[10px] text-on-surface-variant font-medium">openid, profile, aadhaar_number</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
           </section>
         </div>
       </div>

@@ -1,9 +1,17 @@
+import { useState, useEffect } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
+import Skeleton from '../components/Skeleton';
 
 export default function Audit() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 1500);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <DashboardLayout>
-      <section className="p-10 max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto p-10 py-8">
       {/* Hero Header */}
       <div className="mb-12 max-w-4xl">
         <h2 className="text-4xl font-black tracking-tight text-on-surface mb-3 flex items-center gap-4">
@@ -21,7 +29,11 @@ export default function Audit() {
             <span className="material-symbols-outlined text-6xl">analytics</span>
           </div>
           <p className="text-on-surface-variant font-label text-xs tracking-widest uppercase mb-4">Total Events</p>
-          <h3 className="text-5xl font-black text-white">1,284</h3>
+          {isLoading ? (
+            <Skeleton className="h-12 w-32 mt-1 mb-2" />
+          ) : (
+            <h3 className="text-5xl font-black text-white">1,284</h3>
+          )}
           <div className="mt-4 flex items-center gap-2 text-primary font-bold text-sm">
             <span className="material-symbols-outlined text-sm">trending_up</span>
             <span>+12% vs last 24h</span>
@@ -34,7 +46,11 @@ export default function Audit() {
           </div>
           <p className="text-on-surface-variant font-label text-xs tracking-widest uppercase mb-4">Health Status</p>
           <div className="flex items-center gap-3">
-            <h3 className="text-5xl font-black text-white">0</h3>
+            {isLoading ? (
+              <Skeleton className="h-12 w-16 mt-1 mb-2" />
+            ) : (
+              <h3 className="text-5xl font-black text-white">0</h3>
+            )}
             <span className="bg-primary-container/20 text-primary-fixed-dim px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tighter">Alerts</span>
           </div>
           <p className="mt-4 text-on-surface-variant/60 text-sm">All cryptographic nodes online</p>
@@ -45,7 +61,11 @@ export default function Audit() {
             <span className="material-symbols-outlined text-6xl">schedule</span>
           </div>
           <p className="text-on-surface-variant font-label text-xs tracking-widest uppercase mb-4">Last Event Recency</p>
-          <h3 className="text-5xl font-black text-white italic">2m <span className="text-2xl font-normal not-italic text-on-surface-variant">ago</span></h3>
+          {isLoading ? (
+            <Skeleton className="h-12 w-32 mt-1 mb-2" />
+          ) : (
+            <h3 className="text-5xl font-black text-white italic">2m <span className="text-2xl font-normal not-italic text-on-surface-variant">ago</span></h3>
+          )}
           <p className="mt-4 text-on-surface-variant/60 text-sm">Syncing in real-time</p>
         </div>
       </div>
@@ -82,89 +102,112 @@ export default function Audit() {
         </div>
         
         <div className="divide-y divide-white/5">
-          {/* Event 1 */}
-          <div className="p-6 hover:bg-surface-container-high/30 transition-colors flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
-            <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
-              <span className="text-white font-black text-lg">14:22:10</span>
-              <span className="text-xs font-medium uppercase tracking-widest text-on-surface-variant">UTC Time</span>
-            </div>
-            <div className="h-10 w-10 rounded-xl bg-primary-container/10 hidden sm:flex items-center justify-center text-primary-container shrink-0">
-              <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>key</span>
-            </div>
-            <div className="flex-1">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
-                <span className="font-bold text-on-surface">Token issued to HDFC Bank</span>
-                <span className="bg-primary/10 text-primary-fixed-dim px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter border border-primary/20">Success</span>
+          {isLoading ? (
+            <>
+              {[1, 2, 3, 4].map(i => (
+                <div key={i} className="p-6 flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
+                  <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
+                    <Skeleton className="h-6 w-20" />
+                    <Skeleton className="h-3 w-16 mt-2" />
+                  </div>
+                  <Skeleton className="h-10 w-10 rounded-xl shrink-0 hidden sm:block" />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                       <Skeleton className="h-5 w-48" />
+                       <Skeleton className="h-4 w-16 rounded" />
+                    </div>
+                    <Skeleton className="h-4 w-full max-w-md" />
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : (
+            <>
+              {/* Event 1 */}
+              <div className="p-6 hover:bg-surface-container-high/30 transition-colors flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
+                <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
+                  <span className="text-white font-black text-lg">14:22:10</span>
+                  <span className="text-xs font-medium uppercase tracking-widest text-on-surface-variant">UTC Time</span>
+                </div>
+                <div className="h-10 w-10 rounded-xl bg-primary-container/10 hidden sm:flex items-center justify-center text-primary-container shrink-0">
+                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>key</span>
+                </div>
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
+                    <span className="font-bold text-on-surface">Token issued to HDFC Bank</span>
+                    <span className="bg-primary/10 text-primary-fixed-dim px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter border border-primary/20">Success</span>
+                  </div>
+                  <p className="text-on-surface-variant text-sm">OAuth2 client grant validated. Scopes: identity_verification, sign_document.</p>
+                </div>
+                <button className="text-on-surface-variant hover:text-white transition-colors self-end md:self-auto hidden sm:block">
+                  <span className="material-symbols-outlined">info</span>
+                </button>
               </div>
-              <p className="text-on-surface-variant text-sm">OAuth2 client grant validated. Scopes: identity_verification, sign_document.</p>
-            </div>
-            <button className="text-on-surface-variant hover:text-white transition-colors self-end md:self-auto hidden sm:block">
-              <span className="material-symbols-outlined">info</span>
-            </button>
-          </div>
-          
-          {/* Event 2 */}
-          <div className="p-6 hover:bg-surface-container-high/30 transition-colors flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
-            <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
-              <span className="text-white font-black text-lg">14:21:45</span>
-              <span className="text-xs font-medium uppercase tracking-widest text-on-surface-variant">UTC Time</span>
-            </div>
-            <div className="h-10 w-10 rounded-xl bg-secondary-container/10 hidden sm:flex items-center justify-center text-secondary-fixed-dim shrink-0">
-              <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>verified_user</span>
-            </div>
-            <div className="flex-1">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
-                <span className="font-bold text-on-surface">Consent granted</span>
-                <span className="bg-secondary-container/20 text-secondary-fixed px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter border border-secondary-container/40">Verified</span>
+              
+              {/* Event 2 */}
+              <div className="p-6 hover:bg-surface-container-high/30 transition-colors flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
+                <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
+                  <span className="text-white font-black text-lg">14:21:45</span>
+                  <span className="text-xs font-medium uppercase tracking-widest text-on-surface-variant">UTC Time</span>
+                </div>
+                <div className="h-10 w-10 rounded-xl bg-secondary-container/10 hidden sm:flex items-center justify-center text-secondary-fixed-dim shrink-0">
+                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>verified_user</span>
+                </div>
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
+                    <span className="font-bold text-on-surface">Consent granted</span>
+                    <span className="bg-secondary-container/20 text-secondary-fixed px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter border border-secondary-container/40">Verified</span>
+                  </div>
+                  <p className="text-on-surface-variant text-sm">Biometric cross-check completed against central registry. UID-XXXX-XXXX-8821.</p>
+                </div>
+                <button className="text-on-surface-variant hover:text-white transition-colors self-end md:self-auto hidden sm:block">
+                  <span className="material-symbols-outlined">info</span>
+                </button>
               </div>
-              <p className="text-on-surface-variant text-sm">Biometric cross-check completed against central registry. UID-XXXX-XXXX-8821.</p>
-            </div>
-            <button className="text-on-surface-variant hover:text-white transition-colors self-end md:self-auto hidden sm:block">
-              <span className="material-symbols-outlined">info</span>
-            </button>
-          </div>
-          
-          {/* Event 3 */}
-          <div className="p-6 hover:bg-surface-container-high/30 transition-colors flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
-            <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
-              <span className="text-white font-black text-lg">14:20:12</span>
-              <span className="text-xs font-medium uppercase tracking-widest text-on-surface-variant">UTC Time</span>
-            </div>
-            <div className="h-10 w-10 rounded-xl bg-primary-container/10 hidden sm:flex items-center justify-center text-primary-container shrink-0">
-              <span className="material-symbols-outlined">task_alt</span>
-            </div>
-            <div className="flex-1">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
-                <span className="font-bold text-on-surface">OTP verified</span>
-                <span className="bg-primary/10 text-primary-fixed-dim px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter border border-primary/20">Success</span>
+              
+              {/* Event 3 */}
+              <div className="p-6 hover:bg-surface-container-high/30 transition-colors flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
+                <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
+                  <span className="text-white font-black text-lg">14:20:12</span>
+                  <span className="text-xs font-medium uppercase tracking-widest text-on-surface-variant">UTC Time</span>
+                </div>
+                <div className="h-10 w-10 rounded-xl bg-primary-container/10 hidden sm:flex items-center justify-center text-primary-container shrink-0">
+                  <span className="material-symbols-outlined">task_alt</span>
+                </div>
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
+                    <span className="font-bold text-on-surface">OTP verified</span>
+                    <span className="bg-primary/10 text-primary-fixed-dim px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter border border-primary/20">Success</span>
+                  </div>
+                  <p className="text-on-surface-variant text-sm">User session authorized via 2FA. Latency: 142ms. Client IP: 49.36.12.181.</p>
+                </div>
+                <button className="text-on-surface-variant hover:text-white transition-colors self-end md:self-auto hidden sm:block">
+                  <span className="material-symbols-outlined">info</span>
+                </button>
               </div>
-              <p className="text-on-surface-variant text-sm">User session authorized via 2FA. Latency: 142ms. Client IP: 49.36.12.181.</p>
-            </div>
-            <button className="text-on-surface-variant hover:text-white transition-colors self-end md:self-auto hidden sm:block">
-              <span className="material-symbols-outlined">info</span>
-            </button>
-          </div>
-          
-          {/* Event 4 */}
-          <div className="p-6 hover:bg-surface-container-high/30 transition-colors flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
-            <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
-              <span className="text-white font-black text-lg">14:18:55</span>
-              <span className="text-xs font-medium uppercase tracking-widest text-on-surface-variant">UTC Time</span>
-            </div>
-            <div className="h-10 w-10 rounded-xl bg-on-tertiary-container/10 hidden sm:flex items-center justify-center text-tertiary-container shrink-0">
-              <span className="material-symbols-outlined">pending</span>
-            </div>
-            <div className="flex-1">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
-                <span className="font-bold text-on-surface">OTP requested for login</span>
-                <span className="bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter">Pending</span>
+              
+              {/* Event 4 */}
+              <div className="p-6 hover:bg-surface-container-high/30 transition-colors flex flex-col md:flex-row md:items-center gap-4 sm:gap-6">
+                <div className="flex flex-row md:flex-col gap-2 md:gap-1 min-w-[120px] items-baseline md:items-start">
+                  <span className="text-white font-black text-lg">14:18:55</span>
+                  <span className="text-xs font-medium uppercase tracking-widest text-on-surface-variant">UTC Time</span>
+                </div>
+                <div className="h-10 w-10 rounded-xl bg-on-tertiary-container/10 hidden sm:flex items-center justify-center text-tertiary-container shrink-0">
+                  <span className="material-symbols-outlined">pending</span>
+                </div>
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
+                    <span className="font-bold text-on-surface">OTP requested for login</span>
+                    <span className="bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter">Pending</span>
+                  </div>
+                  <p className="text-on-surface-variant text-sm">One-Time Password dispatched to registered mobile ending in +91 XXXX012.</p>
+                </div>
+                <button className="text-on-surface-variant hover:text-white transition-colors self-end md:self-auto hidden sm:block">
+                  <span className="material-symbols-outlined">info</span>
+                </button>
               </div>
-              <p className="text-on-surface-variant text-sm">One-Time Password dispatched to registered mobile ending in +91 XXXX012.</p>
-            </div>
-            <button className="text-on-surface-variant hover:text-white transition-colors self-end md:self-auto hidden sm:block">
-              <span className="material-symbols-outlined">info</span>
-            </button>
-          </div>
+            </>
+          )}
         </div>
         
         <div className="p-6 bg-surface-container-lowest text-center">
@@ -173,7 +216,7 @@ export default function Audit() {
           </button>
         </div>
       </div>
-      </section>
+      </div>
     </DashboardLayout>
   );
 }

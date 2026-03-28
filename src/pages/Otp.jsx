@@ -1,12 +1,33 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import TopNavBar from '../components/TopNavBar';
 import Footer from '../components/Footer';
+import AuthStepper from '../components/AuthStepper';
+import TrustBadges from '../components/TrustBadges';
 
 export default function Otp() {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [timer, setTimer] = useState(45);
   const inputs = useRef([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let interval;
+    if (timer > 0) {
+      interval = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [timer]);
+
+  const handleResend = () => {
+    if (timer === 0) {
+      setTimer(45);
+      toast.success('OTP resent successfully!');
+    }
+  };
 
   const handleChange = (e, index) => {
     const value = e.target.value;
@@ -46,33 +67,7 @@ export default function Otp() {
         
         <div className="w-full max-w-xl z-10">
           {/* Progress Stepper */}
-          <div className="flex items-center justify-between mb-16 relative">
-            <div className="absolute top-1/2 left-0 w-full h-[2px] bg-surface-container-high -translate-y-1/2 -z-10"></div>
-            
-            {/* Step 1: Identity */}
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_0_20px_rgba(75,226,119,0.3)]">
-                <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>
-              </div>
-              <span className="text-[10px] font-label uppercase tracking-widest text-on-surface-variant font-bold">Identity</span>
-            </div>
-            
-            {/* Step 2: Verify (Active) */}
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-primary border-4 border-surface flex items-center justify-center text-on-primary shadow-[0_0_30px_rgba(75,226,119,0.4)]">
-                <span className="font-bold text-lg">2</span>
-              </div>
-              <span className="text-[10px] font-label uppercase tracking-widest text-primary font-bold">Verify</span>
-            </div>
-            
-            {/* Step 3: Consent */}
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
-                <span className="font-bold text-sm">3</span>
-              </div>
-              <span className="text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Consent</span>
-            </div>
-          </div>
+          <AuthStepper currentStep={2} />
 
           <form onSubmit={handleVerify}>
             {/* OTP Card */}
@@ -111,8 +106,16 @@ export default function Otp() {
                   Verify OTP
                 </button>
                 <div className="flex flex-col gap-4">
-                  <button type="button" className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium flex items-center justify-center gap-2">
-                    Didn't receive code? <span className="text-primary hover:underline cursor-pointer">Resend (0:45)</span>
+                  <button 
+                    type="button" 
+                    onClick={handleResend}
+                    disabled={timer > 0}
+                    className="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:text-on-surface-variant"
+                  >
+                    Didn't receive code? 
+                    <span className={timer === 0 ? "text-primary hover:underline cursor-pointer" : ""}>
+                      {timer > 0 ? `Wait ${timer}s to resend` : 'Resend OTP'}
+                    </span>
                   </button>
                   <Link className="text-on-surface-variant hover:text-white transition-colors text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2" to="/vid">
                     <span className="material-symbols-outlined text-sm">arrow_back</span>
@@ -124,16 +127,7 @@ export default function Otp() {
           </form>
 
           {/* Trust Badge */}
-          <div className="mt-12 flex items-center justify-center gap-8 opacity-40">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-lg">verified_user</span>
-              <span className="text-[10px] font-label uppercase tracking-widest">End-to-End Encrypted</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-lg">shield_with_heart</span>
-              <span className="text-[10px] font-label uppercase tracking-widest">UIDAI Compliant</span>
-            </div>
-          </div>
+          <TrustBadges />
         </div>
       </main>
 

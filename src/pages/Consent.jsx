@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TopNavBar from '../components/TopNavBar';
 import Footer from '../components/Footer';
+import AuthStepper from '../components/AuthStepper';
+import TrustBadges from '../components/TrustBadges';
 
 export default function Consent() {
   const navigate = useNavigate();
@@ -22,29 +24,7 @@ export default function Consent() {
       
       <main className="flex-grow flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
         {/* Progress Stepper */}
-        <div className="w-full max-w-xl mb-12">
-          <div className="flex items-center justify-between relative">
-            <div className="absolute top-1/2 left-0 w-full h-0.5 bg-surface-container-high -translate-y-1/2 z-0"></div>
-            <div className="absolute top-1/2 left-0 w-3/4 h-0.5 bg-primary -translate-y-1/2 z-0"></div>
-            
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">1</div>
-              <span className="absolute -bottom-6 text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Auth</span>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">2</div>
-              <span className="absolute -bottom-6 text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Verify</span>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold ring-4 ring-background">3</div>
-              <span className="absolute -bottom-6 text-[10px] uppercase tracking-widest text-primary font-bold">Consent</span>
-            </div>
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-xs">4</div>
-              <span className="absolute -bottom-6 text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Ready</span>
-            </div>
-          </div>
-        </div>
+        <AuthStepper currentStep={3} />
 
         {/* Consent Card */}
         <div className="w-full max-w-2xl bg-surface-container-high bg-opacity-70 backdrop-blur-3xl rounded-3xl overflow-hidden shadow-[0px_24px_48px_rgba(0,0,0,0.4)] relative border border-outline-variant/15">
@@ -169,10 +149,7 @@ export default function Consent() {
               </button>
             </div>
 
-            <div className="mt-8 flex items-center justify-center gap-2">
-              <span className="material-symbols-outlined text-[16px] text-on-surface-variant" style={{ fontVariationSettings: "'FILL' 1" }}>lock</span>
-              <p className="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">End-to-End Encrypted Handshake</p>
-            </div>
+            <TrustBadges />
           </div>
         </div>
 

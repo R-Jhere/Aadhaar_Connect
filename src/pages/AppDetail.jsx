@@ -1,10 +1,20 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import DashboardLayout from '../components/DashboardLayout';
 
 export default function AppDetail() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleRevoke = () => {
+    setIsModalOpen(false);
+    toast.success('Access securely revoked for National Bank.', {
+      icon: '🔒',
+    });
+  };
   return (
     <DashboardLayout>
-      <div className="p-10 max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto p-10 py-8">
         {/* Back Navigation */}
         <div className="mb-6 flex">
           <Link to="/security" className="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors group">
@@ -37,7 +47,10 @@ export default function AppDetail() {
             </div>
           </div>
           <div>
-            <button className="px-8 py-3 rounded-xl bg-error-container text-on-error-container hover:bg-error hover:text-on-error transition-all font-bold flex items-center gap-2 active:scale-95">
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="px-8 py-3 rounded-xl bg-error-container text-on-error-container hover:bg-error hover:text-on-error transition-all font-bold flex items-center gap-2 active:scale-95"
+            >
               <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>cancel</span>
               Revoke Access
             </button>
@@ -193,6 +206,34 @@ export default function AppDetail() {
           </div>
         </div>
       </div>
+
+      {/* Confirmation Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-[#131313]/80 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}></div>
+          <div className="relative bg-surface-container-highest border border-outline-variant/10 rounded-3xl p-8 max-w-sm w-full shadow-[0_24px_48px_rgba(0,0,0,0.5)]">
+            <div className="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center text-error mb-4">
+              <span className="material-symbols-outlined">warning</span>
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-2 tracking-tight">Revoke Access?</h3>
+            <p className="text-on-surface-variant text-sm mb-8 leading-relaxed">This will immediately terminate National Bank's access to your verified claims. Services may be interrupted.</p>
+            <div className="flex gap-4">
+              <button 
+                onClick={() => setIsModalOpen(false)}
+                className="flex-1 py-3 px-4 rounded-xl font-bold text-on-surface hover:bg-surface-container-high transition-colors text-sm"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={handleRevoke}
+                className="flex-1 py-3 px-4 rounded-xl font-bold bg-error text-on-error hover:brightness-110 transition-all text-sm shadow-[0_8px_16px_rgba(220,38,38,0.2)]"
+              >
+                Revoke Stop
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </DashboardLayout>
   );
 }

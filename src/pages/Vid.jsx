@@ -1,12 +1,32 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TopNavBar from '../components/TopNavBar';
 import Footer from '../components/Footer';
+import AuthStepper from '../components/AuthStepper';
+import TrustBadges from '../components/TrustBadges';
 
 export default function Vid() {
   const navigate = useNavigate();
+  const [vid, setVid] = useState('');
+  const [error, setError] = useState('');
+
+  const handleVidChange = (e) => {
+    const rawValue = e.target.value.replace(/\D/g, '').slice(0, 16);
+    const formattedValue = rawValue.replace(/(\d{4})(?=\d)/g, '$1 ').trim();
+    setVid(formattedValue);
+    
+    if (error) setError('');
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const cleanVid = vid.replace(/\s/g, '');
+    
+    if (cleanVid.length !== 16) {
+      setError('Virtual ID must be exactly 16 digits.');
+      return;
+    }
+    
     navigate('/otp');
   };
 
@@ -23,7 +43,8 @@ export default function Vid() {
           <div className="max-w-md">
             <span className="text-primary font-label text-xs tracking-[0.2em] font-bold uppercase mb-3 block">Identity Verification</span>
             <h1 className="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight mb-4">Secure Gateway</h1>
-            <p className="text-on-surface-variant text-lg leading-relaxed">Please enter your 16-digit Virtual ID to initiate a secure encrypted session with the Aadhaar vault.</p>
+            <p className="text-on-surface-variant text-lg leading-relaxed mb-6">Please enter your 16-digit Virtual ID to initiate a secure encrypted session with the Aadhaar vault.</p>
+            <AuthStepper currentStep={1} />
           </div>
 
           {/* VID Entry Card (Glassmorphism) */}
@@ -36,18 +57,24 @@ export default function Vid() {
                 </label>
                 <div className="relative group">
                   <input 
-                    className="w-full bg-surface-container-high border-none rounded-xl px-6 py-5 text-2xl font-mono tracking-[0.2em] text-on-surface placeholder:text-on-surface-variant/30 focus:ring-2 focus:ring-primary/20 transition-all outline-none" 
+                    className={`w-full bg-surface-container-high border-none rounded-xl px-6 py-5 text-2xl font-mono tracking-[0.2em] text-on-surface placeholder:text-on-surface-variant/30 focus:ring-2 focus:ring-primary/20 transition-all outline-none ${error ? 'ring-2 ring-error/50 focus:ring-error/50 text-error' : ''}`}
                     id="vid-input" 
                     maxLength="19" 
+                    value={vid}
+                    onChange={handleVidChange}
                     placeholder="0000 0000 0000 0000" 
                     required 
                     type="text"
+                    inputMode="numeric"
                   />
                   <div className="absolute right-6 top-1/2 -translate-y-1/2 flex gap-2">
                     <span className="material-symbols-outlined text-on-surface-variant/50">info</span>
                   </div>
                 </div>
-                <p className="text-on-surface-variant/60 text-xs">Your VID is a temporary, revocable 16-digit random number mapped with your Aadhaar number.</p>
+                <div className="flex justify-between items-start mt-2">
+                  <p className="text-on-surface-variant/60 text-xs">Your VID is a temporary, revocable 16-digit random number mapped with your Aadhaar number.</p>
+                  {error && <p className="text-error text-xs font-medium ml-4 shrink-0">{error}</p>}
+                </div>
               </div>
 
               {/* Claims Requested (Bento-style chips) */}
@@ -78,16 +105,7 @@ export default function Vid() {
           </div>
 
           {/* Trust Indicator */}
-          <div className="flex items-center justify-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-on-surface-variant">lock</span>
-              <span className="text-xs text-on-surface-variant font-medium">AES-256 Encrypted</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-on-surface-variant">verified_user</span>
-              <span className="text-xs text-on-surface-variant font-medium">UIDAI Compliant</span>
-            </div>
-          </div>
+          <TrustBadges />
         </div>
       </main>
 

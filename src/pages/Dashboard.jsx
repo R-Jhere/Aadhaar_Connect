@@ -1,10 +1,18 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
+import Skeleton from '../components/Skeleton';
 
 export default function Dashboard() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 1500);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <DashboardLayout>
-      <div className="max-w-7xl mx-auto p-10">
+      <div className="max-w-7xl mx-auto p-10 py-8 pb-24">
         {/* Security Alert Banner */}
         <section className="mb-8">
           <div className="relative overflow-hidden rounded-xl bg-error-container/10 border border-error/10 p-5 flex flex-col md:flex-row items-start md:items-center gap-4">
@@ -26,24 +34,51 @@ export default function Dashboard() {
           <div className="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between">
             <span className="text-on-surface-variant text-xs font-bold uppercase tracking-widest">Apps Connected</span>
             <div className="flex items-baseline gap-2 mt-4">
-              <span className="text-4xl font-black text-white">12</span>
-              <span className="text-primary text-xs font-bold">+2 this month</span>
+              {isLoading ? (
+                <>
+                  <Skeleton className="w-12 h-10" />
+                  <Skeleton className="w-20 h-4" />
+                </>
+              ) : (
+                <>
+                  <span className="text-4xl font-black text-white">12</span>
+                  <span className="text-primary text-xs font-bold">+2 this month</span>
+                </>
+              )}
             </div>
           </div>
 
           <div className="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between">
             <span className="text-on-surface-variant text-xs font-bold uppercase tracking-widest">Active Consents</span>
             <div className="flex items-baseline gap-2 mt-4">
-              <span className="text-4xl font-black text-white">08</span>
-              <span className="text-on-surface-variant text-xs">Revocable anytime</span>
+              {isLoading ? (
+                <>
+                  <Skeleton className="w-12 h-10" />
+                  <Skeleton className="w-24 h-4" />
+                </>
+              ) : (
+                <>
+                  <span className="text-4xl font-black text-white">08</span>
+                  <span className="text-on-surface-variant text-xs">Revocable anytime</span>
+                </>
+              )}
             </div>
           </div>
 
           <div className="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between">
             <span className="text-on-surface-variant text-xs font-bold uppercase tracking-widest">Last Activity</span>
             <div className="flex items-baseline gap-2 mt-4">
-              <span className="text-4xl font-black text-white">2m</span>
-              <span className="text-on-surface-variant text-xs">ago via DigiLocker</span>
+              {isLoading ? (
+                <>
+                  <Skeleton className="w-12 h-10" />
+                  <Skeleton className="w-24 h-4" />
+                </>
+              ) : (
+                <>
+                  <span className="text-4xl font-black text-white">2m</span>
+                  <span className="text-on-surface-variant text-xs">ago via DigiLocker</span>
+                </>
+              )}
             </div>
           </div>
         </div>
