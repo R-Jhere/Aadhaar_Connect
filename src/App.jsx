@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import ProtectedRoute from './components/ProtectedRoute';
 import Landing from './pages/Landing';
 import Vid from './pages/Vid';
 import Otp from './pages/Otp';
@@ -23,16 +24,19 @@ function App() {
         },
       }} />
       <Routes>
+        {/* Public Routes */}
         <Route path="/" element={<Landing />} />
         <Route path="/vid" element={<Vid />} />
         <Route path="/otp" element={<Otp />} />
         <Route path="/consent" element={<Consent />} />
-        <Route path="/success" element={<Success />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/app-detail" element={<AppDetail />} />
-        <Route path="/security" element={<Security />} />
-        <Route path="/audit" element={<Audit />} />
-        <Route path="/developer" element={<Developer />} />
+
+        {/* Protected Routes — require authentication */}
+        <Route path="/success" element={<ProtectedRoute><Success /></ProtectedRoute>} />
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/app-detail" element={<ProtectedRoute><AppDetail /></ProtectedRoute>} />
+        <Route path="/security" element={<ProtectedRoute><Security /></ProtectedRoute>} />
+        <Route path="/audit" element={<ProtectedRoute><Audit /></ProtectedRoute>} />
+        <Route path="/developer" element={<ProtectedRoute><Developer /></ProtectedRoute>} />
       </Routes>
     </Router>
   );

@@ -4,13 +4,17 @@ import TopNavBar from '../components/TopNavBar';
 import Footer from '../components/Footer';
 import AuthStepper from '../components/AuthStepper';
 import TrustBadges from '../components/TrustBadges';
+import useAuthStore from '../store/authStore';
 
 export default function Consent() {
   const navigate = useNavigate();
   const [stateConsent, setStateConsent] = useState(true);
   const [mobileConsent, setMobileConsent] = useState(false);
 
+  const login = useAuthStore((state) => state.login);
+
   const handleApprove = () => {
+    login();
     navigate('/success');
   };
 

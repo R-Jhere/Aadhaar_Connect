@@ -1,7 +1,15 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import useAuthStore from '../store/authStore';
 
 export default function Sidebar({ isOpen, setIsOpen }) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const logout = useAuthStore((state) => state.logout);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   const navItems = [
     { path: '/dashboard', label: 'Dashboard', icon: 'dashboard', fill: 1 },
@@ -56,7 +64,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
         })}
       </nav>
       <div className="p-4 mt-auto border-t border-outline-variant/5">
-        <button className="w-full flex items-center justify-center gap-2 py-4 px-4 rounded-xl border border-outline-variant/10 text-on-surface-variant hover:text-white hover:bg-surface-container-low transition-all">
+        <button onClick={handleLogout} className="w-full flex items-center justify-center gap-2 py-4 px-4 rounded-xl border border-outline-variant/10 text-on-surface-variant hover:text-white hover:bg-surface-container-low transition-all">
           <span className="material-symbols-outlined text-sm">logout</span>
           <span className="font-body text-[11px] tracking-widest uppercase font-bold">Secure Logout</span>
         </button>
