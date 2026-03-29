@@ -11,6 +11,9 @@ import AppDetail from './pages/AppDetail';
 import Security from './pages/Security';
 import Audit from './pages/Audit';
 import Developer from './pages/Developer';
+import Documentation from './pages/Documentation';
+import ApiReference from './pages/ApiReference';
+import Status from './pages/Status';
 
 function App() {
   return (
@@ -29,6 +32,9 @@ function App() {
         <Route path="/vid" element={<Vid />} />
         <Route path="/otp" element={<Otp />} />
         <Route path="/consent" element={<Consent />} />
+        <Route path="/docs" element={<Documentation />} />
+        <Route path="/api-reference" element={<ApiReference />} />
+        <Route path="/status" element={<Status />} />
 
         {/* Protected Routes — require authentication */}
         <Route path="/success" element={<ProtectedRoute><Success /></ProtectedRoute>} />

@@ -41,10 +41,10 @@ export default function Footer() {
           <div className="col-span-1">
             <h4 className="text-white font-bold text-sm tracking-widest uppercase mb-6">Developers</h4>
             <ul className="space-y-4">
-              <li><a href="#" className="text-[#a0a0a0] hover:text-white text-sm transition-colors">Documentation</a></li>
-              <li><a href="#" className="text-[#a0a0a0] hover:text-white text-sm transition-colors">API Reference</a></li>
+              <li><Link to="/docs" className="text-[#a0a0a0] hover:text-white text-sm transition-colors">Documentation</Link></li>
+              <li><Link to="/api-reference" className="text-[#a0a0a0] hover:text-white text-sm transition-colors">API Reference</Link></li>
               <li><a href="#" className="text-[#a0a0a0] hover:text-white text-sm transition-colors">SDKs</a></li>
-              <li><a href="#" className="text-[#a0a0a0] hover:text-white text-sm transition-colors">System Status</a></li>
+              <li><Link to="/status" className="text-[#a0a0a0] hover:text-white text-sm transition-colors">System Status</Link></li>
             </ul>
           </div>
           <div className="col-span-1">

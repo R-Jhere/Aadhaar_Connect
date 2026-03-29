@@ -19,9 +19,9 @@ export default function TopNavBar() {
 
         {/* Center Links (Hidden on small screens to prevent collision) */}
         <div className="hidden lg:flex items-center justify-center gap-10 font-body tracking-tight text-sm font-medium">
-          <a className="text-[#a0a0a0] hover:text-white transition-colors duration-200" href="#">Documentation</a>
-          <a className="text-[#a0a0a0] hover:text-white transition-colors duration-200" href="#">API Reference</a>
-          <a className="text-[#a0a0a0] hover:text-white transition-colors duration-200" href="#">Status</a>
+          <Link className="text-[#a0a0a0] hover:text-white transition-colors duration-200" to="/docs">Documentation</Link>
+          <Link className="text-[#a0a0a0] hover:text-white transition-colors duration-200" to="/api-reference">API Reference</Link>
+          <Link className="text-[#a0a0a0] hover:text-white transition-colors duration-200" to="/status">Status</Link>
         </div>
 
         {/* Right CTA Area */}
