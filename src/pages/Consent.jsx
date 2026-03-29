@@ -22,7 +22,7 @@ export default function Consent() {
     <div className="bg-background text-on-background font-body min-h-screen flex flex-col">
       <TopNavBar />
       
-      <main className="flex-grow flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+      <main className="flex-grow flex flex-col items-center justify-center px-4 py-12 pt-32 md:pt-40 relative overflow-hidden">
         {/* Progress Stepper */}
         <AuthStepper currentStep={3} />
 
