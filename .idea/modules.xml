@@ -2,6 +2,10 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/aadhaarConnect/common-lib/common-lib.iml" filepath="$PROJECT_DIR$/aadhaarConnect/common-lib/common-lib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/aadhaarConnect/identity-service/identity-service.iml" filepath="$PROJECT_DIR$/aadhaarConnect/identity-service/identity-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/aadhaarConnect/infra-server/infra-server.iml" filepath="$PROJECT_DIR$/aadhaarConnect/infra-server/infra-server.iml" />
+      <module fileurl="file://$PROJECT_DIR$/aadhaarConnect/oidc-service/oidc-service.iml" filepath="$PROJECT_DIR$/aadhaarConnect/oidc-service/oidc-service.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/wtc-round-2-group-1-aether.iml" filepath="$PROJECT_DIR$/.idea/wtc-round-2-group-1-aether.iml" />
     </modules>
   </component>

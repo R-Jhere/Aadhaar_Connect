@@ -2,7 +2,13 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager" inherit-compiler-output="true">
     <exclude-output />
-    <content url="file://$MODULE_DIR$" />
+    <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/aadhaarConnect/target" />
+      <excludeFolder url="file://$MODULE_DIR$/aadhaarConnect/common-lib/target" />
+      <excludeFolder url="file://$MODULE_DIR$/aadhaarConnect/infra-server/target" />
+      <excludeFolder url="file://$MODULE_DIR$/aadhaarConnect/identity-service/target" />
+      <excludeFolder url="file://$MODULE_DIR$/aadhaarConnect/oidc-service/target" />
+    </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>

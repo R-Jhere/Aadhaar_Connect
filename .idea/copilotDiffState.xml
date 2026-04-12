@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="/application (snapshot).yml">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/application (snapshot).yml" />
+              <option name="originalContent" value="server:&#10;  port: 8080&#10;&#10;spring:&#10;  application:&#10;    name: infra-server&#10;  main:&#10;    web-application-type: reactive&#10;  profiles:&#10;    active: native&#10;  cloud:&#10;    config:&#10;      server:&#10;        native:&#10;          search-locations: classpath:/config&#10;    gateway:&#10;      routes:&#10;        - id: identity-service&#10;          uri: lb://identity-service&#10;          predicates:&#10;            - Path=/api/v1/identity/**&#10;        - id: oidc-service&#10;          uri: lb://oidc-service&#10;          predicates:&#10;            - Path=/.well-known/openid-configuration, /authorize, /token, /userinfo, /api/v1/consent/**&#10;&#10;eureka:&#10;  client:&#10;    registerWithEureka: false&#10;    fetchRegistry: false&#10;  server:&#10;    waitTimeInMsWhenSyncEmpty: 0&#10;" />
+              <option name="updatedContent" value="server:&#10;  port: 8080&#10;&#10;spring:&#10;  application:&#10;    name: infra-server&#10;  main:&#10;    web-application-type: reactive&#10;  profiles:&#10;    active: native&#10;  cloud:&#10;    config:&#10;      server:&#10;        native:&#10;          search-locations: classpath:/config&#10;    gateway:&#10;      routes:&#10;        - id: identity-service&#10;          uri: lb://identity-service&#10;          predicates:&#10;            - Path=/api/v1/identity/**&#10;        - id: oidc-service&#10;          uri: lb://oidc-service&#10;          predicates:&#10;            - Path=/.well-known/openid-configuration, /authorize, /token, /userinfo, /api/v1/consent/**&#10;&#10;eureka:&#10;  client:&#10;    registerWithEureka: false&#10;    fetchRegistry: false&#10;  server:&#10;    enable-self-preservation: false&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
