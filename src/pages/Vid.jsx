@@ -33,7 +33,7 @@ export default function Vid() {
   return (
     <div className="min-h-screen flex flex-col selection:bg-primary selection:text-on-primary">
       <TopNavBar />
-      <main className="flex-grow flex items-center justify-center p-6 md:p-12 relative overflow-hidden bg-surface text-on-surface">
+      <main className="flex-grow flex items-center justify-center p-6 pt-32 md:p-12 md:pt-40 relative overflow-hidden bg-surface text-on-surface">
         {/* Abstract Background Elements */}
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]"></div>
         <div className="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-primary-container/10 rounded-full blur-[100px]"></div>

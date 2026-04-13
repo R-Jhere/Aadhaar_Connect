@@ -12,7 +12,7 @@ export default function Landing() {
           <div className="w-full md:w-3/5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/30 border border-outline-variant/20 mb-6">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span className="text-[10px] uppercase tracking-[0.08em] font-semibold text-secondary">Zero-Knowledge Identity</span>
+              
             </div>
             <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 text-on-background leading-[1.1]">
               Login with Aadhaar.<br />

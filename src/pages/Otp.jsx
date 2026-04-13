@@ -61,7 +61,7 @@ export default function Otp() {
     <div className="bg-background text-on-surface font-body selection:bg-primary/30 min-h-screen flex flex-col">
       <TopNavBar />
       
-      <main className="flex-grow flex flex-col items-center justify-center px-6 py-12 relative overflow-hidden">
+      <main className="flex-grow flex flex-col items-center justify-center px-6 py-12 pt-32 md:pt-40 relative overflow-hidden">
         {/* Background Decorative Element */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
         

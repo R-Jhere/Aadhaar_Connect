@@ -8,7 +8,7 @@ export default function Success() {
       <TopNavBar />
       
       {/* Main Content Canvas */}
-      <main className="flex-grow flex flex-col items-center justify-center px-4 py-12">
+      <main className="flex-grow flex flex-col items-center justify-center px-4 py-12 pt-32 md:pt-40">
         {/* Success Container */}
         <div className="max-w-2xl w-full space-y-10">
           

@@ -4,13 +4,17 @@ import TopNavBar from '../components/TopNavBar';
 import Footer from '../components/Footer';
 import AuthStepper from '../components/AuthStepper';
 import TrustBadges from '../components/TrustBadges';
+import useAuthStore from '../store/authStore';
 
 export default function Consent() {
   const navigate = useNavigate();
   const [stateConsent, setStateConsent] = useState(true);
   const [mobileConsent, setMobileConsent] = useState(false);
 
+  const login = useAuthStore((state) => state.login);
+
   const handleApprove = () => {
+    login();
     navigate('/success');
   };
 
@@ -22,7 +26,7 @@ export default function Consent() {
     <div className="bg-background text-on-background font-body min-h-screen flex flex-col">
       <TopNavBar />
       
-      <main className="flex-grow flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+      <main className="flex-grow flex flex-col items-center justify-center px-4 py-12 pt-32 md:pt-40 relative overflow-hidden">
         {/* Progress Stepper */}
         <AuthStepper currentStep={3} />
 
