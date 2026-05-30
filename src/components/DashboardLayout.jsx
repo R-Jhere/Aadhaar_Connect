@@ -1,55 +1,98 @@
-import { useState } from 'react';
-import Sidebar from './Sidebar';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { LayoutDashboard, ShieldCheck, History, Code2, LogOut, Bell, Settings, User, Fingerprint } from 'lucide-react';
 
-export default function DashboardLayout({ children }) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+export default function DashboardLayout() {
+  const navigate = useNavigate();
+  const userName = localStorage.getItem('ac_userName') || 'User';
+  const maskedAadhaar = localStorage.getItem('ac_maskedAadhaar') || 'XXXX XXXX XXXX';
+
+  const navItems = [
+    { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', end: true },
+    { path: '/dashboard/security', icon: ShieldCheck, label: 'Security & Sign-In' },
+    { path: '/dashboard/audit', icon: History, label: 'Audit Log' },
+    { path: '/dashboard/developer', icon: Code2, label: 'Developer Portal' },
+  ];
+
+  const handleLogout = () => {
+    localStorage.removeItem('ac_userName');
+    localStorage.removeItem('ac_maskedAadhaar');
+    localStorage.removeItem('ac_userHash');
+    localStorage.removeItem('ac_claims');
+    navigate('/');
+  };
 
   return (
-    <div className="min-h-screen bg-background font-body text-on-surface selection:bg-primary/30 flex w-full">
-      {/* Mobile Sidebar Overlay */}
-      {isSidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-black/60 z-40 md:hidden backdrop-blur-sm transition-opacity"
-          onClick={() => setIsSidebarOpen(false)}
-        />
-      )}
+    <div className="min-h-screen flex">
+      {/* Sidebar */}
+      <aside className="w-56 bg-vault-surface-low border-r border-vault-outline-variant/10 flex flex-col fixed h-full z-20">
+        <div className="p-5 border-b border-vault-outline-variant/10">
+          <div className="flex items-center gap-2">
+            <Fingerprint className="w-5 h-5 text-vault-primary" />
+            <span className="text-base font-bold text-white tracking-tight">AadhaarConnect</span>
+          </div>
+          <div className="flex items-center gap-1.5 mt-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+            <p className="text-[10px] text-vault-on-surface-variant uppercase tracking-widest font-medium">Encrypted</p>
+          </div>
+        </div>
 
-      <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
-
-      <div className="flex-1 flex flex-col min-w-0 md:ml-64 w-full">
-        {/* Top Header */}
-        <header className="fixed top-0 right-0 left-0 md:left-64 h-20 flex justify-between items-center px-6 md:px-10 z-30 bg-background/80 backdrop-blur-xl border-b border-outline-variant/5">
-          <div className="flex items-center gap-4">
-            <button 
-              className="md:hidden h-10 w-10 flex items-center justify-center rounded-xl bg-surface-container-low border border-outline-variant/10 text-on-surface-variant hover:text-white transition-all active:scale-95"
-              onClick={() => setIsSidebarOpen(true)}
+        <nav className="flex-1 py-4 px-3 space-y-1">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.end}
+              className={({ isActive }) =>
+                `group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive
+                  ? 'bg-vault-primary/10 text-vault-primary'
+                  : 'text-vault-on-surface-variant hover:text-white hover:bg-vault-surface-high/40'
+                }`
+              }
             >
-              <span className="material-symbols-outlined text-xl">menu</span>
-            </button>
-            <div className="h-10 w-10 rounded-xl bg-surface-container-high border border-outline-variant/10 items-center justify-center overflow-hidden shadow-inner hidden sm:flex">
-              <img
-                alt="User Profile Avatar"
-                className="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcv7hM-8RZaBr7YVjLHii1aGvGD_gkqgCi4VVYQSow7ou3_bVcQSnJHsJcVUuysutTE7d4JJNVvoZ6-Jx6Q5Cws_sgc5x0WHopmuLYb072KuRYJXAnijsDw9OM2WEkqwMQDsEp--y3d4a1HsRY5smmyVjwssd2qfgQaFYnFbz0XwDVLCcxfd-qDc3LT7g5YDEdzPMTLEJ2bmmiweTURQ1GFGAaL9TfzJzfMXxhop5cxbcphpnFozi8VGJEg4BT34WfL8ypuGWO300"
-              />
+              <item.icon className="w-[18px] h-[18px]" />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* User + Logout */}
+        <div className="p-3 border-t border-vault-outline-variant/10">
+          <div className="flex items-center gap-2.5 px-3 py-2 mb-2">
+            <div className="w-8 h-8 rounded-lg bg-vault-surface-high flex items-center justify-center">
+              <User className="w-4 h-4 text-vault-on-surface-variant" />
             </div>
-            <div className="hidden sm:block">
-              <span className="font-body text-sm font-bold text-white block leading-tight">John Doe</span>
-              <span className="text-[10px] text-on-surface-variant font-mono tracking-[0.2em] font-medium uppercase">**** **** 3456</span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-white truncate">{userName}</p>
+              <p className="text-[10px] text-vault-outline font-mono">{maskedAadhaar}</p>
             </div>
           </div>
-          <div className="flex items-center gap-6">
-            <button className="h-10 w-10 flex items-center justify-center rounded-xl bg-surface-container-low border border-outline-variant/10 text-on-surface-variant hover:text-white transition-all group">
-              <span className="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">notifications</span>
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-vault-on-surface-variant hover:text-red-400 hover:bg-red-500/8 transition-colors"
+          >
+            <LogOut className="w-[18px] h-[18px]" />
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex-1 ml-56 flex flex-col min-h-screen">
+        <header className="h-14 border-b border-vault-outline-variant/10 bg-vault-surface-low/80 backdrop-blur-md flex items-center justify-end px-6 sticky top-0 z-10">
+          <div className="flex items-center gap-3">
+            <button className="relative p-2 rounded-lg text-vault-on-surface-variant hover:text-white hover:bg-vault-surface-high/40 transition-colors">
+              <Bell className="w-4 h-4" />
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-vault-primary" />
             </button>
-            <button className="h-10 w-10 flex items-center justify-center rounded-xl bg-surface-container-low border border-outline-variant/10 text-on-surface-variant hover:text-white transition-all group">
-              <span className="material-symbols-outlined text-xl group-hover:rotate-45 transition-transform">settings</span>
+            <button className="p-2 rounded-lg text-vault-on-surface-variant hover:text-white hover:bg-vault-surface-high/40 transition-colors">
+              <Settings className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        <main className="flex-1 relative pt-20">
-          {children}
+        <main className="flex-1 p-6">
+          <Outlet />
         </main>
       </div>
     </div>
